@@ -1,52 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- STORIES PAGE: the list of long-form photo stories. -->
+
   <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens instead of shrinking a desktop layout. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stories — Nikos Kanistras</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="stories.css">
+
+  <!-- TAB TITLE: the text on the browser tab and in Google results. -->
+  <title>Photo Stories — Nikos Kanistras</title>
+
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+
+       DESCRIPTION: the grey text under the title in Google results. Aim for 120 to 160
+       characters, and make every page's description different.
+       CANONICAL: the ONE official address of this page, so Google does not count
+       "/about" and "/about.html" as two separate pages. -->
+  <meta name="description" content="Long-form documentary photo stories by Nikos Kanistras, including “Behind Athens’ Unseen Streets” on immigrant life and addiction in Omonoia, Athens.">
+  <link rel="canonical" href="https://nikoskanistras.com/stories.html">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING (Open Graph + Twitter/X): the preview card that appears when the link
+       is pasted into WhatsApp, Facebook, LinkedIn, Slack, iMessage and so on.
+       The card image is a small 1200 x 630 crop kept in images/share/ (see the README).
+       A big photo makes WhatsApp skip the preview, so never point these at the 2000px files. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Photo Stories — Nikos Kanistras">
+  <meta property="og:description" content="Long-form documentary photo stories by Nikos Kanistras, including “Behind Athens’ Unseen Streets” on immigrant life and addiction in Omonoia, Athens.">
+  <meta property="og:url" content="https://nikoskanistras.com/stories.html">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Discarded drug-use equipment in Omonoia, Athens">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Photo Stories — Nikos Kanistras">
+  <meta name="twitter:description" content="Long-form documentary photo stories by Nikos Kanistras, including “Behind Athens’ Unseen Streets” on immigrant life and addiction in Omonoia, Athens.">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg">
+  <meta name="twitter:image:alt" content="Discarded drug-use equipment in Omonoia, Athens">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts written in a form search engines read
+       directly (who you are, what this page is). It is not visible on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://nikoskanistras.com/stories.html#webpage",
+        "url": "https://nikoskanistras.com/stories.html",
+        "name": "Photo Stories — Nikos Kanistras",
+        "description": "Long-form documentary photo stories by Nikos Kanistras, including “Behind Athens’ Unseen Streets” on immigrant life and addiction in Omonoia, Athens.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Nikos Kanistras — Photography",
+          "url": "https://nikoskanistras.com/"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Nikos Kanistras",
+          "url": "https://nikoskanistras.com/"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: ONE file for the whole site (see the table of contents at its top). -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <script src="header.js"></script>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js, so there is only one copy to edit.
+       This line must stay at the very top of <body>. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
     <h1 class="page-title">Stories</h1>
 
-    <!-- ============ STORY LIST — one column, mini-covers ============
-         HOW TO ADD A NEW STORY:
-         1. Duplicate the <a class="story-listing"> block.
-         2. Point href to the story page file (e.g. omonoia.html).
-         3. Swap the image — best to reuse the story's hero photo,
-            so card and cover read as the same article.
-         4. Fill title, subtitle, place/date EXACTLY as on the
-            story cover, so they match when the reader clicks in. -->
+    <!-- ============ STORY LIST: one column of "mini covers" ============
+         Each card is one link made of a photo, a dark gradient and text.
+
+         HOW TO ADD A NEW STORY
+         1. Copy a whole <a class="story-listing"> block (between the
+            "STORY" comment lines).
+         2. href: the story's page file (e.g. story_hebrons_children.html).
+         3. The photo: the story's hero photo, so the card and the story cover
+            look like the same article. Make this <img> block with
+            _tools/photo-tool.html ("Card photo on the Stories page").
+            It lists the photo in several sizes and loads at once (it is the
+            first thing on the page).
+         4. Title, subtitle and place/date: write them EXACTLY as on the
+            story's cover, so they match when the visitor clicks in.
+         New stories go at the TOP to show newest first. -->
     <div class="stories-list">
 
-       <!--
-      <-- ===== Hebron's Old City Children ===== --/>
-      <a class="story-listing" href="story_hebrons_children.html">
-        <img src="images/stories/hebrons_children/20240507-AlKhalilPS-StreetPhotography-0097.jpg"
-             alt="Cover photo of the Omonoia story"
-             loading="lazy">
-        <span class="listing-overlay"></span>
-        <span class="listing-text">
-          <span class="listing-title">Hebron's Old City Children</span>
-          <span class="listing-subtitle">A small kindergarden fights for children</span>
-          <span class="listing-meta">HEBRON, West Bank, PALESTINE — May, 2024</span>
-        </span>
-      </a>
-      <-- ===== END OF STORY ===== --/>
-      -->
-
-      <!-- ===== Behind Athens' Unseen Streets ===== -->
+      <!-- ===== STORY: Behind Athens’ Unseen Streets ===== -->
       <a class="story-listing" href="story_addiction.html">
         <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg"
-             alt="Cover photo of the Omonoia story"
-             loading="lazy">
+             srcset="images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 2000w"
+             sizes="(max-width: 700px) max(100vw - 2rem, 1.5 * max(40vh, 16rem)), (max-width: 1100px) max(92vw - 3rem, 1.5 * max(40vh, 16rem)), min(85vw - 3rem, 1400px)"
+             width="2000" height="1333"
+             alt="Discarded drug-use equipment in Omonoia, Athens"
+             fetchpriority="high"
+             decoding="async">
         <span class="listing-overlay"></span>
         <span class="listing-text">
           <span class="listing-title">Behind Athens&rsquo; Unseen Streets</span>
@@ -56,12 +130,25 @@
       </a>
       <!-- ===== END OF STORY ===== -->
 
-      <!-- Copy-paste the block above for each new story.
-           First card above is filled in as a working example. -->
+      <!-- A story that is not ready yet is kept switched off in a comment.
+           Delete the opening and closing comment markers to publish it.
+
+      ===== STORY: Hebron’s Old City Children (hidden until the story is finished) =====
+      <a class="story-listing" href="story_hebrons_children.html">
+        <img src="images/stories/hebrons_children/20240507-AlKhalilPS-StreetPhotography-0097.jpg"
+             alt="Cover photo of the Hebron story"
+             loading="lazy">
+        <span class="listing-overlay"></span>
+        <span class="listing-text">
+          <span class="listing-title">Hebron&rsquo;s Old City Children</span>
+          <span class="listing-subtitle">A small kindergarten fights for children</span>
+          <span class="listing-meta">Hebron, West Bank, Palestine — May 2024</span>
+        </span>
+      </a>
+      ===== END OF STORY =====
+      -->
 
     </div>
   </main>
-
-  <script src="stories.js"></script>
 </body>
 </html>

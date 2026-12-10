@@ -1,0 +1,29 @@
+# robots.txt: tells search engines what they may visit.
+# Everything is open, and the sitemap tells them where the pages are.
+User-agent: *
+Allow: /
+
+Sitemap: https://nikoskanistras.com/sitemap.xml
+
+# ---------------------------------------------------------------------------
+# OPTIONAL: ask AI-training crawlers to stay away. (OFF at the moment.)
+#
+# Many photographers do not want their photos used to train AI models. To ask
+# the crawlers below to keep out, remove the "#" at the start of every line
+# from "User-agent: GPTBot" to the final "Disallow: /".
+#
+# Keep in mind: robots.txt is a polite request, not a lock. Well-behaved
+# crawlers respect it, others ignore it. It does NOT affect normal Google
+# search (Googlebot) or Bing, so your pages still appear in search results.
+#
+# User-agent: GPTBot
+# User-agent: Google-Extended
+# User-agent: CCBot
+# User-agent: ClaudeBot
+# User-agent: anthropic-ai
+# User-agent: Applebot-Extended
+# User-agent: Meta-ExternalAgent
+# User-agent: Bytespider
+# User-agent: ImagesiftBot
+# Disallow: /
+# ---------------------------------------------------------------------------

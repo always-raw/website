@@ -1,33 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- HOMEPAGE: a full-screen photo slideshow. -->
+
   <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens instead of shrinking a desktop layout. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nikos Kanistras — Photography</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css">
+
+  <!-- TAB TITLE: the text on the browser tab and in Google results. -->
+  <title>Nikos Kanistras — Documentary Photographer &amp; Photojournalist</title>
+
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+
+       DESCRIPTION: the grey text under the title in Google results. Aim for 120 to 160
+       characters, and make every page's description different.
+       CANONICAL: the ONE official address of this page, so Google does not count
+       "/about" and "/about.html" as two separate pages. -->
+  <meta name="description" content="Portfolio of Nikos Kanistras, a Greek documentary photographer and photojournalist based in Germany: photo stories, reportage and published work.">
+  <link rel="canonical" href="https://nikoskanistras.com/">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING (Open Graph + Twitter/X): the preview card that appears when the link
+       is pasted into WhatsApp, Facebook, LinkedIn, Slack, iMessage and so on.
+       The card image is a small 1200 x 630 crop kept in images/share/ (see the README).
+       A big photo makes WhatsApp skip the preview, so never point these at the 2000px files. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Nikos Kanistras — Documentary Photographer &amp; Photojournalist">
+  <meta property="og:description" content="Portfolio of Nikos Kanistras, a Greek documentary photographer and photojournalist based in Germany: photo stories, reportage and published work.">
+  <meta property="og:url" content="https://nikoskanistras.com/">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orama workshop, Omonoia, Athens, Greece, 12 June 2021">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nikos Kanistras — Documentary Photographer &amp; Photojournalist">
+  <meta name="twitter:description" content="Portfolio of Nikos Kanistras, a Greek documentary photographer and photojournalist based in Germany: photo stories, reportage and published work.">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg">
+  <meta name="twitter:image:alt" content="Orama workshop, Omonoia, Athens, Greece, 12 June 2021">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts written in a form search engines read
+       directly (who you are, what this page is). It is not visible on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nikoskanistras.com/#website",
+        "url": "https://nikoskanistras.com/",
+        "name": "Nikos Kanistras — Photography",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://nikoskanistras.com/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://nikoskanistras.com/#person",
+        "name": "Nikos Kanistras",
+        "url": "https://nikoskanistras.com/",
+        "jobTitle": "Documentary photographer and photojournalist",
+        "description": "Greek documentary photographer and photojournalist based in Germany.",
+        "image": "https://nikoskanistras.com/images/20230419-BerlinDE-SelfPortrait-0004.jpg",
+        "nationality": {
+          "@type": "Country",
+          "name": "Greece"
+        },
+        "homeLocation": {
+          "@type": "Country",
+          "name": "Germany"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Patras"
+        },
+        "knowsAbout": [
+          "Documentary photography",
+          "Photojournalism"
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: ONE file for the whole site (see the table of contents at its top). -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="home">
-  <script src="header.js"></script>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js, so there is only one copy to edit.
+       This line must stay at the very top of <body>. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
-    <div class="carousel">
-      <img class="slide is-active" src="images/homepage_carousel/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg" alt="Slide one">
-      <img class="slide" src="images/homepage_carousel/20240413-BerlinDE-Demo_PalaestineKongress-0263.jpg" alt="Slide two">
-      <img class="slide" src="images/homepage_carousel/20240509-AlKhalilPS-StreetPhotography-0262.jpg" alt="Slide three">
-      <img class="slide" src="images/homepage_carousel/20251111-BulqizeAL-Workshop-0398.jpg" alt="Slide four">
-      <img class="slide" src="images/homepage_carousel/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg" alt="Slide five">
+    <!-- PAGE HEADING for search engines and screen readers. It is visually hidden (the photos
+         are the design), but every page should have exactly one main heading. -->
+    <h1 class="visually-hidden">Nikos Kanistras — Documentary photographer and photojournalist</h1>
 
+
+    <!-- ============ CAROUSEL (the slideshow) ============
+         HOW TO ADD A PHOTO
+         1. Export it from Lightroom in the 3 sizes (see the README).
+         2. Open _tools/photo-tool.html in your browser, choose "Homepage slideshow
+            photo", type the file name and a short alt text, and copy the block.
+         3. Paste it with the other slides. Do not write these blocks by hand.
+
+         HOW THE PHOTOS LOAD: the FIRST slide loads with the page (src, srcset).
+         The other slides use data-src / data-srcset / data-sizes instead: js/carousel.js
+         turns them into real images once the page has loaded, one step ahead of the
+         slideshow. So the first photo appears sooner. "srcset" lists the same photo in
+         several sizes and the browser picks the one that fits the screen.
+         Keep "is-active" on the FIRST slide only.
+         The dots, swipe and the 5-second timer are handled by js/carousel.js. -->
+    <div class="carousel">
+
+      <img class="slide is-active"
+           src="images/homepage_carousel/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg"
+           srcset="images/homepage_carousel/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg 1100w,
+                   images/homepage_carousel/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg 2000w"
+           sizes="max(100vw, 150vh)"
+           width="2000" height="1333"
+           alt="Orama workshop, Omonoia, Athens, Greece, 12 June 2021"
+           fetchpriority="high"
+           decoding="async">
+      <img class="slide"
+           data-src="images/homepage_carousel/20240413-BerlinDE-Demo_PalaestineKongress-0263.jpg"
+           data-srcset="images/homepage_carousel/1100/20240413-BerlinDE-Demo_PalaestineKongress-0263.jpg 1100w,
+             images/homepage_carousel/2000/20240413-BerlinDE-Demo_PalaestineKongress-0263.jpg 2000w"
+           data-sizes="max(100vw, 150vh)"
+           width="2000" height="1333"
+           alt="Palestine Congress demonstration, Berlin, Germany, 13 April 2024"
+           decoding="async">
+      <img class="slide"
+           data-src="images/homepage_carousel/20240509-AlKhalilPS-StreetPhotography-0262.jpg"
+           data-srcset="images/homepage_carousel/1100/20240509-AlKhalilPS-StreetPhotography-0262.jpg 1100w,
+             images/homepage_carousel/2000/20240509-AlKhalilPS-StreetPhotography-0262.jpg 2000w"
+           data-sizes="max(100vw, 150vh)"
+           width="2000" height="1333"
+           alt="Street photography in Hebron, West Bank, 9 May 2024"
+           decoding="async">
+      <img class="slide"
+           data-src="images/homepage_carousel/20251111-BulqizeAL-Workshop-0398.jpg"
+           data-srcset="images/homepage_carousel/1100/20251111-BulqizeAL-Workshop-0398.jpg 1100w,
+             images/homepage_carousel/2000/20251111-BulqizeAL-Workshop-0398.jpg 2000w"
+           data-sizes="max(100vw, 150vh)"
+           width="2000" height="1333"
+           alt="Workshop in Bulqizë, Albania, 11 November 2025"
+           decoding="async">
+      <img class="slide"
+           data-src="images/homepage_carousel/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg"
+           data-srcset="images/homepage_carousel/1100/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg 1100w,
+             images/homepage_carousel/2000/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg 2000w"
+           data-sizes="max(100vw, 150vh)"
+           width="2000" height="1333"
+           alt="Rally commemorating two years since the Tempi train crash, Berlin, Germany, 28 February 2025"
+           decoding="async">
+
+      <!-- Previous / next arrows -->
       <button class="carousel-btn prev" aria-label="Previous photo">&#8249;</button>
       <button class="carousel-btn next" aria-label="Next photo">&#8250;</button>
 
+      <!-- The dots: js/carousel.js creates one button per slide in here. -->
       <div class="carousel-dots"></div>
     </div>
   </main>
 
-  <script src="home.js"></script>
+  <script src="js/carousel.js"></script>
 </body>
 </html>

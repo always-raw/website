@@ -1,72 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ─────────────────────────────────────────────────────────────
-       HOW TO USE THIS TEMPLATE
-       1. Duplicate this file and rename it to the story slug,
-          e.g. "omonoia.html", "tempi-crash.html" (lowercase, hyphens).
-       2. Search for every "EDIT:" comment below and replace it.
-       3. Never edit story.css or story.js — they are shared by ALL
-          stories. Everything you need to change lives in this file.
-       4. Link the new story from stories.html.
-       ───────────────────────────────────────────────────────────── -->
+  <!-- STORY PAGE: Behind Athens’ Unseen Streets. Copy of story_template.html. Shared files: css/main.css (section 7) and js/lightbox.js. -->
 
-  <!-- EDIT: tab title — "Story Title — Nikos Kanistras" -->
+  <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens instead of shrinking a desktop layout. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TAB TITLE: the text on the browser tab and in Google results. -->
   <title>Behind Athens&rsquo; Unseen Streets — Nikos Kanistras</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <!-- Shared stylesheet for every story page -->
-  <link rel="stylesheet" href="story.css">
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+
+       DESCRIPTION: the grey text under the title in Google results. Aim for 120 to 160
+       characters, and make every page's description different.
+       CANONICAL: the ONE official address of this page, so Google does not count
+       "/about" and "/about.html" as two separate pages. -->
+  <meta name="description" content="A photo story by Nikos Kanistras on the neighbourhoods around Omonoia square in Athens, a collage of immigrant life and drug addiction. Athens, 2021.">
+  <link rel="canonical" href="https://nikoskanistras.com/story_addiction.html">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING (Open Graph + Twitter/X): the preview card that appears when the link
+       is pasted into WhatsApp, Facebook, LinkedIn, Slack, iMessage and so on.
+       The card image is a small 1200 x 630 crop kept in images/share/ (see the README).
+       A big photo makes WhatsApp skip the preview, so never point these at the 2000px files. -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Behind Athens’ Unseen Streets — Nikos Kanistras">
+  <meta property="og:description" content="A photo story by Nikos Kanistras on the neighbourhoods around Omonoia square in Athens, a collage of immigrant life and drug addiction. Athens, 2021.">
+  <meta property="og:url" content="https://nikoskanistras.com/story_addiction.html">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Discarded drug-use equipment in Omonoia, Athens">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Behind Athens’ Unseen Streets — Nikos Kanistras">
+  <meta name="twitter:description" content="A photo story by Nikos Kanistras on the neighbourhoods around Omonoia square in Athens, a collage of immigrant life and drug addiction. Athens, 2021.">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg">
+  <meta name="twitter:image:alt" content="Discarded drug-use equipment in Omonoia, Athens">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts written in a form search engines read
+       directly (who you are, what this page is). It is not visible on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://nikoskanistras.com/story_addiction.html#article",
+        "headline": "Behind Athens’ Unseen Streets",
+        "alternativeHeadline": "Stories of the people everyone avoids",
+        "description": "A photo story by Nikos Kanistras on the neighbourhoods around Omonoia square in Athens, a collage of immigrant life and drug addiction. Athens, 2021.",
+        "image": [
+          "https://nikoskanistras.com/images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Nikos Kanistras",
+          "url": "https://nikoskanistras.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Nikos Kanistras",
+          "url": "https://nikoskanistras.com/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://nikoskanistras.com/story_addiction.html"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nikoskanistras.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Stories",
+            "item": "https://nikoskanistras.com/stories.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Behind Athens’ Unseen Streets",
+            "item": "https://nikoskanistras.com/story_addiction.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: ONE file for the whole site (see the table of contents at its top). -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
-<!-- body MUST keep class="story" — story.css depends on it -->
 <body class="story">
-  <script src="header.js"></script>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js, so there is only one copy to edit.
+       This line must stay at the very top of <body>. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
 
-    <!-- ============ COVER ============ -->
+    <!-- ============ COVER ============
+         The big photo at the top with the title block over it.
+         Photo folder convention: images/stories/<story-slug>/<file>.jpg
+         The cover and every photo below are listed in several sizes ("srcset") so each
+         screen downloads only what it needs. Make new <img> blocks with
+         _tools/photo-tool.html; do not write them by hand. -->
     <section class="story-cover">
-      <!-- EDIT: hero photo. Convention:
-           images/stories/<story-slug>/<filename>.jpg -->
       <img class="story-cover-img"
            src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg"
-           alt="Discarded drug-use equipment in Omonoia, Athens">
-      <div class="story-cover-overlay"></div>
+           srcset="images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 1100w,
+                   images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 2000w"
+           sizes="(max-width: 700px) max(100vw - 2rem, 1.5 * max(40vh, min(400px, 70vh))), (max-width: 1100px) max(92vw - 3rem, 1.5 * max(40vh, min(400px, 70vh))), calc(85vw - 3rem)"
+           width="2000" height="1333"
+           alt="Discarded drug-use equipment in Omonoia, Athens"
+           fetchpriority="high"
+           decoding="async">
+      <div class="story-cover-overlay"></div>   <!-- dark fade so the text is readable -->
       <div class="story-cover-text">
-        <!-- EDIT: bold serif headline -->
         <h1 class="story-title">Behind Athens&rsquo; Unseen Streets</h1>
-        <!-- EDIT: short sans-serif subtitle, usually lowercase-descriptive -->
         <p class="story-subtitle">Stories of the people everyone avoids</p>
-        <!-- EDIT: location — year, or full date for single-day stories.
-             Keep the "Place, Country — Date" pattern. -->
         <p class="story-meta">Athens, Greece — 2021</p>
       </div>
     </section>
 
     <!-- ============ STORY BODY ============
-         Everything from here to </article> is your editorial content.
-         Order and number of paragraphs/photos is up to you. -->
+         Text and photos in any order. Photos open in the lightbox when clicked. -->
     <article class="story-body">
 
-      <!-- Standfirst: one or two sentences that set the scene.
-           Rendered larger, serif, centered. Only one per story. -->
+      <!-- STANDFIRST: one or two sentences that set the scene. Shown larger,
+           in serif type, centred. Use only one per story. -->
       <p class="story-lede">
         The neighbourhoods around Omonoia, the buzzing square in the centre of Athens, are home to a collage of immigrant life and drug addiction.
       </p>
 
-      <!-- A full-width photograph. Copy this block as many times as you need.
-           The caption is REQUIRED and should say who/where/what.
-           Photos are clickable — the shared JS opens them in a lightbox
-           automatically. No extra markup needed. -->
       <figure class="story-photo">
         <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0129.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0129.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0129.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0129.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
              alt="Street junction between the neighbourhoods of Omonoia and Metaxourgeio"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
         <figcaption>Street junction between the neighbourhoods of Omonoia and Metaxourgeio.</figcaption>
       </figure>
 
@@ -76,8 +176,14 @@
 
       <figure class="story-photo">
         <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0064.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0064.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0064.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0064.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
              alt="A Muslim worshipper praying inside a makeshift mosque"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
         <figcaption>A Muslim worshipper prays inside one of the makeshift mosques of the area.</figcaption>
       </figure>
 
@@ -85,69 +191,111 @@
         However, there are places with a completely different feeling. The signs of poverty, prostitution and drug addiction are evident in every corner of the north-west area around the square. People can be seen under the influence of drugs, mainly sisa (a methamphetamine-based drug adulterated with additives such as battery liquid and engine oil, usually consumed by smoking the mixture in a glass pipe) and speedball (a combination of heroin and cocaine, with injection as the main method of use), either sitting on the steps of narrow building entrances or walking while muttering. The litter-filled streets and alleys signal what kind of area someone is entering.
       </p>
 
-       <figure class="story-photo">
-        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0037.jpg" 
-            alt="Omonoia, Athens"
-            loading="lazy">
-        <figcaption class="photo-caption"></figcaption>
+      <figure class="story-photo">
+        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0037.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0037.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0037.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0037.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="Omonoia, Athens"
+             loading="lazy"
+             decoding="async">
+        <!-- No caption yet. Add one here: <figcaption>Who, where, when.</figcaption> -->
       </figure>
 
       <figure class="story-photo">
-        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg" 
-            alt="Discarded drug-use equipment in Omonoia"
-            loading="lazy">
-        <figcaption class="photo-caption">Discarded drug-use equipment can be found almost everywhere.</figcaption>
+        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0043.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="Discarded drug-use equipment in Omonoia"
+             loading="lazy"
+             decoding="async">
+        <figcaption>Discarded drug-use equipment can be found almost everywhere.</figcaption>
       </figure>
 
-      <p>Alexandra, a nurse by training, came to Greece from the former Soviet Union when she was 18 years old. &ldquo;It was always my dream,&rdquo; she said while searching for a healthy vein to inject her dose. &ldquo;My mother, during her pregnancy, was reading a lot of stories about Greek mythology,&rdquo; she continued, smiling. Her first encounter with heroin was when a former boyfriend provided her with it, without ever telling her it was heroin. She used it, thinking it was cocaine. Later on, she joined a rehab programme, managed to get clean and secured a job as a cleaner. One of the people she was working for was a former dealer of hers. As a reward for her trustworthiness, he once offered her a free dose along with her payment. She said, laughing, &ldquo;Can you trust the goat to keep an eye on the cabbage?&rdquo;</p>     
+      <p>
+        Alexandra, a nurse by training, came to Greece from the former Soviet Union when she was 18 years old. &ldquo;It was always my dream,&rdquo; she said while searching for a healthy vein to inject her dose. &ldquo;My mother, during her pregnancy, was reading a lot of stories about Greek mythology,&rdquo; she continued, smiling. Her first encounter with heroin was when a former boyfriend provided her with it, without ever telling her it was heroin. She used it, thinking it was cocaine. Later on, she joined a rehab programme, managed to get clean and secured a job as a cleaner. One of the people she was working for was a former dealer of hers. As a reward for her trustworthiness, he once offered her a free dose along with her payment. She said, laughing, &ldquo;Can you trust the goat to keep an eye on the cabbage?&rdquo;
+      </p>
 
-       <figure class="story-photo">
-        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0070.jpg" 
-            alt="Alexandra showing her nail polish"
-            loading="lazy">
-        <figcaption class="photo-caption">Alexandra proudly shows off her nail polish.</figcaption>
+      <figure class="story-photo">
+        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0070.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0070.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0070.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0070.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="Alexandra showing her nail polish"
+             loading="lazy"
+             decoding="async">
+        <figcaption>Alexandra proudly shows off her nail polish.</figcaption>
       </figure>
-    
 
-      <p>Patiently, switching arms and applying pressure to her veins with her colourful nails, she continued: &ldquo;In the past I used to wonder, how can a woman prostitute herself? How can they bear it?&rdquo; Now she was doing the same to earn some money, supporting not only her family but also her drug habit. She excused herself and explained that she had to go to work, as a man was waiting for her. While gathering her things, she said, &ldquo;Nobody is responsible for this, not my mother, not anyone. It is my fault.&rdquo;</p>
-        
-       <figure class="story-photo">
-        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg" 
-            alt="Alexandra preparing to inject heroin"
-            loading="lazy">
-        <figcaption class="photo-caption">Her veins have shrunk so much that it is very difficult to inject heroin. Her fear, though, stops her from using the veins in her neck.</figcaption>
-       </figure>
+      <p>
+        Patiently, switching arms and applying pressure to her veins with her colourful nails, she continued: &ldquo;In the past I used to wonder, how can a woman prostitute herself? How can they bear it?&rdquo; Now she was doing the same to earn some money, supporting not only her family but also her drug habit. She excused herself and explained that she had to go to work, as a man was waiting for her. While gathering her things, she said, &ldquo;Nobody is responsible for this, not my mother, not anyone. It is my fault.&rdquo;
+      </p>
 
-      <p>For Michalis, a 42-year-old man working in the public sector, the case was different. He originally got involved in drug use because of peer pressure. He started with cannabis at 14, and by the time he turned 18 he was already using speedball. After many years his life changed. He got clean, married and had a son. But it didn't last. Michalis had to have an operation and was given opioid painkillers. The result was a relapse with serious consequences for his family life. When his wife learned about it, she decided to take their son and leave. For Michalis that was a turning point, although he was still stuck in the habit of drug use. &ldquo;I'm going to see my son now. I don't want him to see me in pain. I had to get fixed,&rdquo; he said right after he finished injecting.</p>
+      <figure class="story-photo">
+        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="Alexandra preparing to inject heroin"
+             loading="lazy"
+             decoding="async">
+        <figcaption>Her veins have shrunk so much that it is very difficult to inject heroin. Her fear, though, stops her from using the veins in her neck.</figcaption>
+      </figure>
 
-       <figure class="story-photo">
-        <img src="images/stories/omonoia/20211103-Toxicity_Athens_GR-0001.jpg" 
-            alt="Michalis in clean clothes and well-kept shoes"
-            loading="lazy">
-        <figcaption class="photo-caption">Beneath his clean clothes and well-kept shoes, the marks of addiction stay hidden.</figcaption>
-       </figure> 
+      <p>
+        For Michalis, a 42-year-old man working in the public sector, the case was different. He originally got involved in drug use because of peer pressure. He started with cannabis at 14, and by the time he turned 18 he was already using speedball. After many years his life changed. He got clean, married and had a son. But it didn't last. Michalis had to have an operation and was given opioid painkillers. The result was a relapse with serious consequences for his family life. When his wife learned about it, she decided to take their son and leave. For Michalis that was a turning point, although he was still stuck in the habit of drug use. &ldquo;I'm going to see my son now. I don't want him to see me in pain. I had to get fixed,&rdquo; he said right after he finished injecting.
+      </p>
 
-      <p>Standing opposite one of the &ldquo;per-hour&rdquo; hotels in the area, waiting for Alexandra to finish with her client, Giorgos picked a small flower for her. Reflecting on his past and present life, he emphasised that they both always tried to provide for their children. &ldquo;Shall I leave my children without diapers!?&rdquo; he said, as his gaze wandered. &ldquo;We are hungry. That's why my wife is working &mdash; because we are hungry!&rdquo;</p>
+      <figure class="story-photo">
+        <img src="images/stories/omonoia/20211103-Toxicity_Athens_GR-0001.jpg"
+             srcset="images/stories/omonoia/700/20211103-Toxicity_Athens_GR-0001.jpg 700w,
+                     images/stories/omonoia/1100/20211103-Toxicity_Athens_GR-0001.jpg 1100w,
+                     images/stories/omonoia/2000/20211103-Toxicity_Athens_GR-0001.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="Michalis in clean clothes and well-kept shoes"
+             loading="lazy"
+             decoding="async">
+        <figcaption>Beneath his clean clothes and well-kept shoes, the marks of addiction stay hidden.</figcaption>
+      </figure>
 
-       <figure class="story-photo">
-        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0097.jpg" 
-            alt="A half-opened door across the street, the workplace of Alexandra and other women in the area"
-            loading="lazy">
-        <figcaption class="photo-caption">The half-opened door on the other side of the street is the workplace of Alexandra and other women who work in the area. Giorgos is waiting for her to finish, and from time to time he gives her flowers he cuts from nearby trees.</figcaption>
-       </figure> 
+      <p>
+        Standing opposite one of the &ldquo;per-hour&rdquo; hotels in the area, waiting for Alexandra to finish with her client, Giorgos picked a small flower for her. Reflecting on his past and present life, he emphasised that they both always tried to provide for their children. &ldquo;Shall I leave my children without diapers!?&rdquo; he said, as his gaze wandered. &ldquo;We are hungry. That's why my wife is working &mdash; because we are hungry!&rdquo;
+      </p>
 
-      <!-- End-of-story rule + note. Keep these INSIDE </article>. -->
+      <figure class="story-photo">
+        <img src="images/stories/omonoia/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0097.jpg"
+             srcset="images/stories/omonoia/700/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0097.jpg 700w,
+                     images/stories/omonoia/1100/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0097.jpg 1100w,
+                     images/stories/omonoia/2000/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0097.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="A half-opened door across the street, the workplace of Alexandra and other women in the area"
+             loading="lazy"
+             decoding="async">
+        <figcaption>The half-opened door on the other side of the street is the workplace of Alexandra and other women who work in the area. Giorgos is waiting for her to finish, and from time to time he gives her flowers he cuts from nearby trees.</figcaption>
+      </figure>
+
+      <!-- END OF STORY: a short rule, then an optional note. -->
       <hr class="story-end">
-      <!-- Optional end note. Uncomment and edit if needed:
+
+      <!-- Optional end note (for example: "All names have been changed.").
+           Only add it if it is true. Remove the comment markers to show it:
       <p class="story-note">Your note here.</p>
       -->
 
     </article>
-    <!-- ⚠️ </article> must come AFTER the rule and note — see template v1 bug -->
-
   </main>
 
-  <!-- Shared script for every story page -->
-  <script src="story.js"></script>
+  <script src="js/lightbox.js"></script>
 </body>
 </html>

@@ -1,77 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ============================================================
+       STORY TEMPLATE: copy this file to make a new story.
+
+       HOW TO USE
+       1. Copy this file and rename the copy to the story's name,
+          in lowercase with underscores, e.g. story_tempi_crash.html
+       2. Search for every "EDIT:" below and replace it.
+       3. Never edit css/main.css or js/lightbox.js for one story:
+          they are shared by ALL stories.
+       4. Add a card for the story in stories.html.
+       5. Fill in the SEO block below (description, address, share card, structured data)
+          and add the new page to sitemap.xml.
+       ============================================================ -->
+
   <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Change to the story title -->
+
+  <!-- ROBOTS: keeps THIS template out of Google. When you copy it for a
+       real story, DELETE the next line, or the story will be hidden too. -->
+  <meta name="robots" content="noindex">
+
+  <!-- EDIT: tab title, written as "Story Title — Nikos Kanistras". -->
   <title>Story Title — Nikos Kanistras</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="story.css">
+
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+       FILL IN EVERY "EDIT:" IN THIS BLOCK. It is the same block the other stories use.
+
+       DESCRIPTION: the grey text under the title in Google results (120 to 160 characters,
+       different for every story).
+       CANONICAL: the ONE official address of this page. Use the new file's name. -->
+  <meta name="description" content="EDIT: one or two sentences about the story, 120 to 160 characters.">
+  <link rel="canonical" href="https://nikoskanistras.com/story_EDIT.html">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab and in Google results. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING: the preview card when the link is pasted into WhatsApp, LinkedIn etc.
+       og:title, og:description and og:url must match the title, description and
+       canonical address of THIS story.
+       The image is a small 1200 x 630 crop of the cover photo, exported from Lightroom
+       into images/share/ with the SAME file name as the cover photo (see the README).
+       Use the full web address. -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="EDIT: Story Title — Nikos Kanistras">
+  <meta property="og:description" content="EDIT: the same description as above">
+  <meta property="og:url" content="https://nikoskanistras.com/story_EDIT.html">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/EDIT-cover-photo-file-name.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EDIT: the cover photo's alt text">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EDIT: Story Title — Nikos Kanistras">
+  <meta name="twitter:description" content="EDIT: the same description as above">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/EDIT-cover-photo-file-name.jpg">
+  <meta name="twitter:image:alt" content="EDIT: the cover photo's alt text">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts in a form search engines read directly.
+       Replace the EDIT values; keep the punctuation (quotes, commas, brackets) exactly. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://nikoskanistras.com/story_EDIT.html#article",
+        "headline": "EDIT: Story Title",
+        "alternativeHeadline": "EDIT: the subtitle",
+        "description": "EDIT: the same description as above",
+        "image": ["https://nikoskanistras.com/images/stories/your-story/hero.jpg"],
+        "author": { "@type": "Person", "name": "Nikos Kanistras", "url": "https://nikoskanistras.com/" },
+        "publisher": { "@type": "Person", "name": "Nikos Kanistras", "url": "https://nikoskanistras.com/" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://nikoskanistras.com/story_EDIT.html" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nikoskanistras.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Stories", "item": "https://nikoskanistras.com/stories.html" },
+          { "@type": "ListItem", "position": 3, "name": "EDIT: Story Title", "item": "https://nikoskanistras.com/story_EDIT.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: one file for the whole site. -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
+
+<!-- The body MUST keep class="story": the story styling depends on it,
+     and it keeps "Stories" highlighted in the nav. -->
 <body class="story">
-  <script src="header.js"></script>
+
+  <!-- HEADER + NAV + FOOTER: built by js/header.js. Keep at the top of body. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
 
-    <!-- ============ COVER ============ -->
+    <!-- ============ COVER ============
+         The big photo at the top with the title block over it. -->
     <section class="story-cover">
-      <!-- Hero photo: swap in your own image -->
+      <!-- EDIT: the hero photo and a one-sentence description (alt).
+           Folder convention: images/stories/<story-slug>/<file>.jpg -->
       <img class="story-cover-img"
            src="images/stories/your-story/hero.jpg"
-           alt="Describe the cover photograph">
-      <div class="story-cover-overlay"></div>
+           srcset="images/stories/your-story/1100/hero.jpg 1100w,
+                   images/stories/your-story/2000/hero.jpg 2000w"
+           sizes="(max-width: 700px) max(100vw - 2rem, 1.5 * max(40vh, min(400px, 70vh))), (max-width: 1100px) max(92vw - 3rem, 1.5 * max(40vh, min(400px, 70vh))), calc(85vw - 3rem)"
+           width="2000" height="1333"
+           alt="EDIT: one sentence describing the cover photo"
+           fetchpriority="high"
+           decoding="async">
+      <div class="story-cover-overlay"></div>   <!-- dark fade so the text is readable -->
       <div class="story-cover-text">
+        <!-- EDIT: the headline -->
         <h1 class="story-title">Story Title</h1>
+        <!-- EDIT: a short subtitle -->
         <p class="story-subtitle">A short descriptive subtitle</p>
+        <!-- EDIT: place and date, in the pattern "Place, Country — Date" -->
         <p class="story-meta">Athens, Greece — 13 February 2025</p>
       </div>
     </section>
 
-    <!-- ============ STORY BODY ============ -->
+    <!-- ============ STORY BODY ============
+         Text and photos in any order and any number.
+         Copy the blocks below as many times as you need. -->
     <article class="story-body">
 
-      <!-- Optional intro / standfirst paragraph -->
+      <!-- STANDFIRST: one or two sentences that set the scene. Shown larger,
+           in serif type, centred. Use only one per story. -->
       <p class="story-lede">
-        One or two sentences that set the scene. This stands apart from the
-        rest of the text in slightly larger, lighter type — like a magazine standfirst.
+        One or two sentences that set the scene.
       </p>
 
-      <!-- Replace with your photographs, any order, any count -->
+      <!-- A PHOTO. Clicking it opens the lightbox automatically (js/lightbox.js).
+           Export every photo from Lightroom in the 3 sizes first (see the README), then make
+           each block with _tools/photo-tool.html ("Photo inside a story") and paste it here.
+           alt: describe the photo for blind visitors and Google.
+           figcaption: who, where, when. Delete the line if there is no caption. -->
       <figure class="story-photo">
-        <img src="images/stories/your-story/photo-01.jpg" alt="Describe photo one">
-        <figcaption>Optional caption — who, where, when.</figcaption>
+        <img src="images/stories/your-story/photo-01.jpg"
+             srcset="images/stories/your-story/700/photo-01.jpg 700w,
+                     images/stories/your-story/1100/photo-01.jpg 1100w,
+                     images/stories/your-story/2000/photo-01.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="EDIT: describe photo one"
+             loading="lazy"
+             decoding="async">
+        <figcaption>Who, where, when.</figcaption>
+      </figure>
+
+      <!-- A PARAGRAPH. Keep them short and journalistic. -->
+      <p>
+        Body text goes here.
+      </p>
+
+      <figure class="story-photo">
+        <img src="images/stories/your-story/photo-02.jpg"
+             srcset="images/stories/your-story/700/photo-02.jpg 700w,
+                     images/stories/your-story/1100/photo-02.jpg 1100w,
+                     images/stories/your-story/2000/photo-02.jpg 2000w"
+             sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1100px) calc(92vw - 5rem), 59rem"
+             width="2000" height="1333"
+             alt="EDIT: describe photo two"
+             loading="lazy"
+             decoding="async">
+        <figcaption>Another caption.</figcaption>
       </figure>
 
       <p>
-        Body text goes here. Keep paragraphs short and journalistic. Describe
-        what the viewer is seeing, add context, quote people if the story calls for it.
+        More body text. Alternate photo and paragraph blocks as often as the story needs.
       </p>
 
-      <figure class="story-photo">
-        <img src="images/stories/your-story/photo-02.jpg" alt="Describe photo two">
-        <figcaption>Another caption if needed — otherwise delete this line.</figcaption>
-      </figure>
-
-      <p>
-        More body text. Repeat alternating figure / paragraph blocks as many
-        times as the story needs.
-      </p>
-
-      <!-- Horizontal rule as a quiet end-of-story marker -->
+      <!-- END OF STORY: a short rule, then an optional note. -->
       <hr class="story-end">
-
-      <!-- Optional photographer's note -->
       <p class="story-note">
-        Photographed for [publication / personal project]. All rights reserved.
+        EDIT: for example "Photographed for [publication]. All rights reserved." Delete this paragraph if you do not need a note.
       </p>
 
     </article>
-
   </main>
 
-  <script src="script.js"></script>
+  <!-- The lightbox (photo viewer) for the story photos. -->
+  <script src="js/lightbox.js"></script>
 </body>
 </html>

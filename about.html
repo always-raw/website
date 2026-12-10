@@ -1,55 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ABOUT PAGE: portrait on one side, biography on the other. -->
+
   <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens instead of shrinking a desktop layout. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Nikos Kanistras</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="about.css">
+
+  <!-- TAB TITLE: the text on the browser tab and in Google results. -->
+  <title>About — Nikos Kanistras, Documentary Photographer</title>
+
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+
+       DESCRIPTION: the grey text under the title in Google results. Aim for 120 to 160
+       characters, and make every page's description different.
+       CANONICAL: the ONE official address of this page, so Google does not count
+       "/about" and "/about.html" as two separate pages. -->
+  <meta name="description" content="Nikos Kanistras is a Greek documentary photographer and photojournalist based in Germany. Get in touch for commissions, collaborations and licensing.">
+  <link rel="canonical" href="https://nikoskanistras.com/about.html">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING (Open Graph + Twitter/X): the preview card that appears when the link
+       is pasted into WhatsApp, Facebook, LinkedIn, Slack, iMessage and so on.
+       The card image is a small 1200 x 630 crop kept in images/share/ (see the README).
+       A big photo makes WhatsApp skip the preview, so never point these at the 2000px files. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="About — Nikos Kanistras, Documentary Photographer">
+  <meta property="og:description" content="Nikos Kanistras is a Greek documentary photographer and photojournalist based in Germany. Get in touch for commissions, collaborations and licensing.">
+  <meta property="og:url" content="https://nikoskanistras.com/about.html">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/20230419-BerlinDE-SelfPortrait-0004.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portrait of Nikos Kanistras">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — Nikos Kanistras, Documentary Photographer">
+  <meta name="twitter:description" content="Nikos Kanistras is a Greek documentary photographer and photojournalist based in Germany. Get in touch for commissions, collaborations and licensing.">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/20230419-BerlinDE-SelfPortrait-0004.jpg">
+  <meta name="twitter:image:alt" content="Portrait of Nikos Kanistras">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts written in a form search engines read
+       directly (who you are, what this page is). It is not visible on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://nikoskanistras.com/about.html#webpage",
+        "url": "https://nikoskanistras.com/about.html",
+        "name": "About — Nikos Kanistras, Documentary Photographer",
+        "description": "Nikos Kanistras is a Greek documentary photographer and photojournalist based in Germany. Get in touch for commissions, collaborations and licensing.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://nikoskanistras.com/#website"
+        },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://nikoskanistras.com/#person",
+          "name": "Nikos Kanistras",
+          "url": "https://nikoskanistras.com/",
+          "jobTitle": "Documentary photographer and photojournalist",
+          "description": "Greek documentary photographer and photojournalist based in Germany.",
+          "image": "https://nikoskanistras.com/images/20230419-BerlinDE-SelfPortrait-0004.jpg",
+          "nationality": {
+            "@type": "Country",
+            "name": "Greece"
+          },
+          "homeLocation": {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Patras"
+          },
+          "knowsAbout": [
+            "Documentary photography",
+            "Photojournalism"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: ONE file for the whole site (see the table of contents at its top). -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <script src="header.js"></script>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js, so there is only one copy to edit.
+       This line must stay at the very top of <body>. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
     <h1 class="page-title">About</h1>
 
+    <!-- Two columns side by side (stacked on phones). -->
     <section class="about">
+
+      <!-- Left: the portrait, listed in 3 sizes. The block comes from
+           _tools/photo-tool.html ("About page portrait").
+           The portrait is 1333 wide x 2000 tall. The Lightroom presets (long edge 700,
+           1100, 2000) make files 467, 733 and 1333 px WIDE, so srcset says 467w, 733w,
+           1333w (srcset always counts the width), while the folders keep the preset
+           names 700, 1100, 2000. -->
       <div class="about-photo">
-        <img src="images/20230419-BerlinDE-SelfPortrait-0004.jpg" alt="Portrait of Nikos Kanistras">
+        <img src="images/20230419-BerlinDE-SelfPortrait-0004.jpg"
+             srcset="images/700/20230419-BerlinDE-SelfPortrait-0004.jpg 467w,
+                     images/1100/20230419-BerlinDE-SelfPortrait-0004.jpg 733w,
+                     images/2000/20230419-BerlinDE-SelfPortrait-0004.jpg 1333w"
+             sizes="(max-width: 700px) min(26rem, 100vw - 2rem), (max-width: 900px) 26rem, (max-width: 1100px) calc((92vw - 6rem) / 2), calc((85vw - 6rem) / 2)"
+             width="1333" height="2000"
+             alt="Portrait of Nikos Kanistras"
+             fetchpriority="high"
+             decoding="async">
       </div>
 
+      <!-- Right: the text.
+           "lead" = the larger opening sentence. "contact" = the email block. -->
       <div class="about-text">
-  <p class="lead">
-    Nikos Kanistras is a Greek documentary photographer and photojournalist currently based in Germany.
-  </p>
 
-  <p>
-    Born in 1996 and raised in Patras, Nikos studied Materials Science at the University of Patras, receiving his Master's degree in 2020. He then moved to Germany, where he is pursuing his doctoral studies.
-  </p>
+        <p class="lead">
+          Nikos Kanistras is a Greek documentary photographer and photojournalist currently based in Germany.
+        </p>
 
-  <p>
-    His interest in photography began during his undergraduate years, when he found himself increasingly captivated by the people and architecture around him. What started as a way of looking at his own city gradually became a discipline of its own, rooted in the documentary tradition of photographing candid moments and everyday scenes that reveal the character of a place and the people who inhabit it.
-  </p>
+        <p>
+          Born in 1996 and raised in Patras, Nikos studied Materials Science at the University of Patras, receiving his Master's degree in 2020. He then moved to Germany, where he is pursuing his doctoral studies.
+        </p>
 
-  <p>
-    At the heart of his work is a human-first approach. His long-term projects and reportages explore social issues, aiming not to explain people from the outside but to stand close enough to see the world as they do. Through his lens, Nikos seeks out the beauty and complexity of urban life, the tension between the individual and the city, between what is public and what is deeply personal.
-  </p>
+        <p>
+          His interest in photography began during his undergraduate years, when he found himself increasingly captivated by the people and architecture around him. What started as a way of looking at his own city gradually became a discipline of its own, rooted in the documentary tradition of photographing candid moments and everyday scenes that reveal the character of a place and the people who inhabit it.
+        </p>
 
-  <p>
-    His photographs have appeared in international publications including Die Zeit, Der Spiegel, The Telegraph, Deutsche Welle, Süddeutsche Zeitung and Der Standard.
-  </p>
+        <p>
+          At the heart of his work is a human-first approach. His long-term projects and reportages explore social issues, aiming not to explain people from the outside but to stand close enough to see the world as they do. Through his lens, Nikos seeks out the beauty and complexity of urban life, the tension between the individual and the city, between what is public and what is deeply personal.
+        </p>
 
-  <p class="contact">
-    For commissions, collaborations and licensing inquiries:<br>
-    <a href="mailto:nikoskanistras@protonmail.com">nikoskanistras@protonmail.com</a>
-  </p>
-</div>
+        <p>
+          His photographs have appeared in international publications including Die Zeit, Der Spiegel, The Telegraph, Deutsche Welle, Süddeutsche Zeitung and Der Standard.
+        </p>
+
+        <p class="contact">
+          For commissions, collaborations and licensing inquiries:<br>
+          <a href="mailto:nikoskanistras@protonmail.com">nikoskanistras@protonmail.com</a>
+        </p>
+
+      </div>
     </section>
   </main>
-
-  <script src="about.js"></script>
 </body>
 </html>

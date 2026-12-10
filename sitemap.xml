@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SITEMAP: the list of pages you want Google to index. Add every NEW page here.
+     Leave out unfinished pages (story_hebrons_children.html) and story_template.html. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nikoskanistras.com/</loc>
+  </url>
+  <url>
+    <loc>https://nikoskanistras.com/stories.html</loc>
+  </url>
+  <url>
+    <loc>https://nikoskanistras.com/reportage.html</loc>
+  </url>
+  <url>
+    <loc>https://nikoskanistras.com/tearsheets.html</loc>
+  </url>
+  <url>
+    <loc>https://nikoskanistras.com/about.html</loc>
+  </url>
+  <url>
+    <loc>https://nikoskanistras.com/story_addiction.html</loc>
+  </url>
+</urlset>

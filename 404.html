@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 404 PAGE: GitHub Pages shows this file whenever someone opens an address that does not exist. -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- BASE: this page can be shown at ANY address (for example /oops/nothing), so all the
+       relative links below (css, js, the nav) must be measured from the site root. -->
+  <base href="/">
+
+  <!-- ROBOTS: an error page must never be listed in Google. -->
+  <meta name="robots" content="noindex">
+
+  <title>Page not found — Nikos Kanistras</title>
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- FONTS + STYLES: the same as on every other page. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js. -->
+  <script src="js/header.js"></script>
+
+  <main class="site-main">
+    <div class="not-found">
+      <h1 class="page-title">Page not found</h1>
+      <p>The page you are looking for does not exist or has moved.</p>
+      <p><a href="index.html">Back to the homepage</a></p>
+    </div>
+  </main>
+</body>
+</html>

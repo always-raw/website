@@ -1,32 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- TEARSHEETS PAGE: scans of the publications where the work appeared. -->
+
   <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens instead of shrinking a desktop layout. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tearsheets — Nikos Kanistras</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="tearsheets.css">
+
+  <!-- TAB TITLE: the text on the browser tab and in Google results. -->
+  <title>Tearsheets &amp; Publications — Nikos Kanistras</title>
+
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+
+       DESCRIPTION: the grey text under the title in Google results. Aim for 120 to 160
+       characters, and make every page's description different.
+       CANONICAL: the ONE official address of this page, so Google does not count
+       "/about" and "/about.html" as two separate pages. -->
+  <meta name="description" content="Published work by Nikos Kanistras, as seen in Die Zeit, Der Spiegel, The Telegraph, The Sunday Times, NZZ, Süddeutsche Zeitung, Tagesspiegel and more.">
+  <link rel="canonical" href="https://nikoskanistras.com/tearsheets.html">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING (Open Graph + Twitter/X): the preview card that appears when the link
+       is pasted into WhatsApp, Facebook, LinkedIn, Slack, iMessage and so on.
+       The card image is a small 1200 x 630 crop kept in images/share/ (see the README).
+       A big photo makes WhatsApp skip the preview, so never point these at the 2000px files. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Tearsheets &amp; Publications — Nikos Kanistras">
+  <meta property="og:description" content="Published work by Nikos Kanistras, as seen in Die Zeit, Der Spiegel, The Telegraph, The Sunday Times, NZZ, Süddeutsche Zeitung, Tagesspiegel and more.">
+  <meta property="og:url" content="https://nikoskanistras.com/tearsheets.html">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orama workshop, Omonoia, Athens, Greece, 12 June 2021">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tearsheets &amp; Publications — Nikos Kanistras">
+  <meta name="twitter:description" content="Published work by Nikos Kanistras, as seen in Die Zeit, Der Spiegel, The Telegraph, The Sunday Times, NZZ, Süddeutsche Zeitung, Tagesspiegel and more.">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/20210612-Orama_Wrkshp_Omonoia_Gray_Square-0074.jpg">
+  <meta name="twitter:image:alt" content="Orama workshop, Omonoia, Athens, Greece, 12 June 2021">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts written in a form search engines read
+       directly (who you are, what this page is). It is not visible on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://nikoskanistras.com/tearsheets.html#webpage",
+        "url": "https://nikoskanistras.com/tearsheets.html",
+        "name": "Tearsheets & Publications — Nikos Kanistras",
+        "description": "Published work by Nikos Kanistras, as seen in Die Zeit, Der Spiegel, The Telegraph, The Sunday Times, NZZ, Süddeutsche Zeitung, Tagesspiegel and more.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Nikos Kanistras — Photography",
+          "url": "https://nikoskanistras.com/"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Nikos Kanistras",
+          "url": "https://nikoskanistras.com/"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: ONE file for the whole site (see the table of contents at its top). -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <script src="header.js"></script>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js, so there is only one copy to edit.
+       This line must stay at the very top of <body>. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
     <h1 class="page-title">Tearsheets</h1>
 
-    <div class="tearsheets-grid">
+    <!-- ============ TEARSHEET GRID ============
+         HOW TO ADD A TEARSHEET
+         1. Put the scan or screenshot in images/tearsheets/ (one file, no size
+            folders yet: tearsheets get their own resizing plan later).
+         2. Open _tools/photo-tool.html in your browser, choose "Tearsheet scan", fill in the
+            file name, alt text, caption and (if you have it) the article link, and copy the block.
+         3. Paste it at the top (newest first).
 
-      <!-- Copy this block for each new tearsheet.
-           Change: href (article URL), img src, alt text, caption text. -->
+         ABOUT A BLOCK
+           - href: the URL of the article. Opens in a new tab.
+           - img src: the scan or screenshot of the page (a single file for now).
+           - alt: a short description of it.
+           - tearsheet-caption: "Publication, Country, Year".
+         No article link yet (or it is behind a paywall)? Delete the href,
+         target and rel lines. The card then shows the image and caption
+         but is not clickable.
+         Newest first. -->
+    <div class="tearsheets-grid">
 
       <a class="tearsheet"
          href="https://www.zeit.de/gesellschaft/zeitgeschehen/2026-11/gen-z-proteste-schueler-berlin-leipzig-frankfurt"
          target="_blank" rel="noopener">
         <img src="images/tearsheets/20261121_DieZeit_DE.jpg"
              alt="Tearsheet: Die Zeit, Gen-Z school protests"
-             loading="lazy">
+             decoding="async">
         <span class="tearsheet-caption">Die Zeit, Germany, 2026</span>
       </a>
 
@@ -35,7 +127,7 @@
          target="_blank" rel="noopener">
         <img src="images/tearsheets/20261117_TheTelegraph_UK.jpg"
              alt="Tearsheet: The Telegraph, ‘Berlin’s Mamdani’ says police pose risk to black people and the Left"
-             loading="lazy">
+             decoding="async">
         <span class="tearsheet-caption">The Telegraph, United Kingdom, 2026</span>
       </a>
 
@@ -44,7 +136,8 @@
          target="_blank" rel="noopener">
         <img src="images/tearsheets/20260726_TheTimes_UK.jpg"
              alt="Tearsheet: The Sunday Times, Berlin Pride attack suspect shot"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
         <span class="tearsheet-caption">The Sunday Times, United Kingdom, 2026</span>
       </a>
 
@@ -53,11 +146,99 @@
          target="_blank" rel="noopener">
         <img src="images/tearsheets/20260725_DerSpiegel_DE.jpg"
              alt="Tearsheet: Der Spiegel, Berlin Pride CSD"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
         <span class="tearsheet-caption">Der Spiegel, Germany, 2026</span>
       </a>
 
-      <!--
+      <a class="tearsheet"
+         href="https://www.nd-aktuell.de/artikel/1203173.sexistische-polizeigewalt-sexistische-polizeigewalt-konferenz-gegen-das-schweigen.html"
+         target="_blank" rel="noopener">
+        <img src="images/tearsheets/20261014_nd_DE.jpg"
+             alt="Tearsheet: nd Aktuell, conference against sexist police violence"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">nd Aktuell, Germany, 2026</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20260621_SudDeutcheZeitung_DE.jpg"
+             alt="Tearsheet: Süddeutsche Zeitung"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Süddeutsche Zeitung, Germany, 2026</span>
+      </a>
+
+      <a class="tearsheet"
+         href="https://www.nzz.ch/international/deutschland-verweigert-sich-einer-unbequemen-realitaet-die-bundesrepublik-versagt-im-kampf-gegen-antisemitismus-ld.1934491"
+         target="_blank" rel="noopener">
+        <img src="images/tearsheets/20260421_NZZ_SW.jpg"
+             alt="Tearsheet: Neue Zürcher Zeitung"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Neue Zürcher Zeitung, Switzerland, 2026</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20260122_Hyphen_UK.jpg"
+             alt="Tearsheet: Hyphen magazine"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Hyphen, United Kingdom, 2026</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20260120_DW_DE.jpg"
+             alt="Tearsheet: Deutsche Welle"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Deutsche Welle, Germany, 2026</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20260102_Tagesspiegel_DE.jpg"
+             alt="Tearsheet: Tagesspiegel"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Tagesspiegel, Germany, 2026</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20251223_Altreconomia_SP.jpg"
+             alt="Tearsheet: Altreconomia"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Altreconomia, Italy, 2025</span>
+      </a>
+
+      <a class="tearsheet"
+         href="https://www.tagesspiegel.de/berlin/israelfeindliche-organisation-erhebt-schwere-vorwurfe-palastina-spricht-kritisiert-vorgehen-der-polizei-queerer-demo-in-berlin-14101865.html"
+         target="_blank" rel="noopener">
+        <img src="images/tearsheets/20260729_Tagesspiegel_DE.jpg"
+             alt="Tearsheet: Tagesspiegel, queer demo in Berlin"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Tagesspiegel, Germany, 2025</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20250721_DerStandard_AS.jpg"
+             alt="Tearsheet: Der Standard"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Der Standard, Austria, 2025</span>
+      </a>
+
+      <a class="tearsheet">
+        <img src="images/tearsheets/20250306_JungleWorld_DE.jpg"
+             alt="Tearsheet: Jungle World"
+             loading="lazy"
+             decoding="async">
+        <span class="tearsheet-caption">Jungle World, Germany, 2025</span>
+      </a>
+
+      <!-- Switched off for now (delete the comment markers to show it):
+
       <a class="tearsheet"
          href="https://www.jungewelt.de/artikel/531744.berliner-polizist-im-internet-der-moderne-freund-und-helfer.html"
          target="_blank" rel="noopener">
@@ -68,85 +249,7 @@
       </a>
       -->
 
-      <a class="tearsheet"
-         href="https://www.nd-aktuell.de/artikel/1203173.sexistische-polizeigewalt-sexistische-polizeigewalt-konferenz-gegen-das-schweigen.html"
-         target="_blank" rel="noopener">
-        <img src="images/tearsheets/20261014_nd_DE.jpg"
-             alt="Tearsheet: nd Aktuell, conference against sexist police violence"
-             loading="lazy">
-        <span class="tearsheet-caption">nd Aktuell, Germany, 2026</span>
-      </a>
-      
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20260621_SudDeutcheZeitung_DE.jpg"
-             alt="Tearsheet: Süddeutsche Zeitung"
-             loading="lazy">
-        <span class="tearsheet-caption">Süddeutsche Zeitung, Germany, 2026</span>
-      </a>
-
-      <a class="tearsheet"
-         href="https://www.nzz.ch/international/deutschland-verweigert-sich-einer-unbequemen-realitaet-die-bundesrepublik-versagt-im-kampf-gegen-antisemitismus-ld.1934491"
-         target="_blank" rel="noopener">
-        <img src="images/tearsheets/20260421_NZZ_SW.jpg"
-             alt="Tearsheet: Neue Zürcher Zeitung"
-             loading="lazy">
-        <span class="tearsheet-caption">Neue Zürcher Zeitung, Switzerland, 2026</span>
-      </a>
-
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20260122_Hyphen_UK.jpg"
-             alt="Tearsheet: Hyphen magazine"
-             loading="lazy">
-        <span class="tearsheet-caption">Hyphen, United Kingdom, 2026</span>
-      </a>
-
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20260120_DW_DE.jpg"
-             alt="Tearsheet: Deutsche Welle"
-             loading="lazy">
-        <span class="tearsheet-caption">Deutsche Welle, Germany, 2026</span>
-      </a>
-
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20260102_Tagesspiegel_DE.jpg"
-             alt="Tearsheet: Tagesspiegel"
-             loading="lazy">
-        <span class="tearsheet-caption">Tagesspiegel, Germany, 2026</span>
-      </a>
-
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20251223_Altreconomia_SP.jpg"
-             alt="Tearsheet: Altreconomia"
-             loading="lazy">
-        <span class="tearsheet-caption">Altreconomia, Italy, 2025</span>
-      </a>
-
-      <a class="tearsheet"
-         href="https://www.tagesspiegel.de/berlin/israelfeindliche-organisation-erhebt-schwere-vorwurfe-palastina-spricht-kritisiert-vorgehen-der-polizei-queerer-demo-in-berlin-14101865.html"
-         target="_blank" rel="noopener">
-        <img src="images/tearsheets/20260729_Tagesspiegel_DE.jpg"
-             alt="Tearsheet: Tagesspiegel, queer demo in Berlin"
-             loading="lazy">
-        <span class="tearsheet-caption">Tagesspiegel, Germany, 2025</span>
-      </a>
-
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20250721_DerStandard_AS.jpg"
-             alt="Tearsheet: Der Standard"
-             loading="lazy">
-        <span class="tearsheet-caption">Der Standard, Austria, 2025</span>
-      </a>
-
-      <a class="tearsheet" href="#" target="_blank" rel="noopener">
-        <img src="images/tearsheets/20250306_JungleWorld_DE.jpg"
-             alt="Tearsheet: Jungle World"
-             loading="lazy">
-        <span class="tearsheet-caption">Jungle World, Germany, 2025</span>
-      </a>
-      
     </div>
   </main>
-
-  <script src="tearsheets.js"></script>
 </body>
 </html>

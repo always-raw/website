@@ -1,160 +1,370 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- REPORTAGE PAGE: a wall of photos. Click one to open the lightbox. -->
+
   <meta charset="UTF-8">
+  <!-- VIEWPORT: makes the page fit phone screens instead of shrinking a desktop layout. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reportage — Nikos Kanistras</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="reportage.css">
+
+  <!-- TAB TITLE: the text on the browser tab and in Google results. -->
+  <title>Reportage Photography — Nikos Kanistras</title>
+
+  <!-- ============ SEO: how this page appears in Google and when it is shared ============
+
+       DESCRIPTION: the grey text under the title in Google results. Aim for 120 to 160
+       characters, and make every page's description different.
+       CANONICAL: the ONE official address of this page, so Google does not count
+       "/about" and "/about.html" as two separate pages. -->
+  <meta name="description" content="Reportage photography by Nikos Kanistras: demonstrations, rallies, street and cultural events in Berlin, Frankfurt, Leipzig, Athens and Beirut.">
+  <link rel="canonical" href="https://nikoskanistras.com/reportage.html">
+  <meta name="author" content="Nikos Kanistras">
+
+  <!-- ICONS: the small picture on the browser tab, in Google results and on a phone's
+       home screen. "theme-color" tints the browser bar on phones to match the site. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+
+  <!-- SOCIAL SHARING (Open Graph + Twitter/X): the preview card that appears when the link
+       is pasted into WhatsApp, Facebook, LinkedIn, Slack, iMessage and so on.
+       The card image is a small 1200 x 630 crop kept in images/share/ (see the README).
+       A big photo makes WhatsApp skip the preview, so never point these at the 2000px files. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nikos Kanistras">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Reportage Photography — Nikos Kanistras">
+  <meta property="og:description" content="Reportage photography by Nikos Kanistras: demonstrations, rallies, street and cultural events in Berlin, Frankfurt, Leipzig, Athens and Beirut.">
+  <meta property="og:url" content="https://nikoskanistras.com/reportage.html">
+  <meta property="og:image" content="https://nikoskanistras.com/images/share/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Women’s strike demonstration, Berlin, Germany, 25 November 2026">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reportage Photography — Nikos Kanistras">
+  <meta name="twitter:description" content="Reportage photography by Nikos Kanistras: demonstrations, rallies, street and cultural events in Berlin, Frankfurt, Leipzig, Athens and Beirut.">
+  <meta name="twitter:image" content="https://nikoskanistras.com/images/share/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg">
+  <meta name="twitter:image:alt" content="Women’s strike demonstration, Berlin, Germany, 25 November 2026">
+
+  <!-- STRUCTURED DATA (JSON-LD): the same facts written in a form search engines read
+       directly (who you are, what this page is). It is not visible on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ImageGallery",
+        "@id": "https://nikoskanistras.com/reportage.html#webpage",
+        "url": "https://nikoskanistras.com/reportage.html",
+        "name": "Reportage Photography — Nikos Kanistras",
+        "description": "Reportage photography by Nikos Kanistras: demonstrations, rallies, street and cultural events in Berlin, Frankfurt, Leipzig, Athens and Beirut.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Nikos Kanistras — Photography",
+          "url": "https://nikoskanistras.com/"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Nikos Kanistras",
+          "url": "https://nikoskanistras.com/"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- ============ END OF SEO ============ -->
+
+  <!-- FONTS: Cormorant Garamond (headings) + Inter (text), hosted in the fonts/ folder
+       (the @font-face rules are in css/main.css). The two "preload" lines start
+       downloading the two fonts the first screen needs, before the CSS is read. -->
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- STYLES: ONE file for the whole site (see the table of contents at its top). -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <script src="header.js"></script>
+  <!-- HEADER + NAV + FOOTER: built by js/header.js, so there is only one copy to edit.
+       This line must stay at the very top of <body>. -->
+  <script src="js/header.js"></script>
 
   <main class="site-main">
     <h1 class="page-title">Reportage</h1>
 
-    <!-- Masonry grid: every <a class="reportage-image"> opens the lightbox -->
+    <!-- ============ PHOTO WALL ============
+         HOW TO ADD A PHOTO
+         1. Export it from Lightroom in the 3 sizes (see the README).
+         2. Open _tools/photo-tool.html in your browser, choose "Reportage photo", type
+            the file name, the alt text and (if you like) a caption, and copy the block.
+         3. Paste it where you want it (newest first). Do not write these blocks by hand.
+
+         ABOUT A BLOCK
+           - href: the full-size photo (the lightbox falls back to it).
+           - srcset: the same photo in 3 sizes. A phone downloads a small file, a big
+             monitor a large one. "sizes" tells the browser how wide the photo is on
+             each screen, so it can choose before the page is laid out.
+           - width / height: the photo's true shape, so the page does not jump while
+             photos load.
+           - alt: a short description (read aloud to blind visitors and used by Google
+             Images).
+           - loading="lazy": the photo loads only when you scroll near it. The first
+             three have no loading line: they are on screen at once, so they load at once.
+           - reportage-caption: text shown under the photo in the lightbox.
+             Leave it EMPTY for no caption: nothing between the tags,
+             not even a space.
+         Clicking a photo opens the lightbox (js/lightbox.js). -->
     <div class="reportage-masonry">
 
       <a class="reportage-image" href="images/reportage/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg">
         <img src="images/reportage/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg 700w,
+                     images/reportage/1100/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg 1100w,
+                     images/reportage/2000/20261125-BerlinDE-DEMO-WomensStrike-0098.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Women’s strike demonstration, Berlin, Germany, 25 November 2026"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20261120-FarnkfurtAmMainDE-DEMO-SchoolStrike-0197.jpg">
         <img src="images/reportage/20261120-FarnkfurtAmMainDE-DEMO-SchoolStrike-0197.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20261120-FarnkfurtAmMainDE-DEMO-SchoolStrike-0197.jpg 700w,
+                     images/reportage/1100/20261120-FarnkfurtAmMainDE-DEMO-SchoolStrike-0197.jpg 1100w,
+                     images/reportage/2000/20261120-FarnkfurtAmMainDE-DEMO-SchoolStrike-0197.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="School strike demonstration, Frankfurt am Main, Germany, 20 November 2026"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20261120-FarnkfurtAmMainDE-DEMO-GenZRegelt-0161.jpg">
         <img src="images/reportage/20261120-FarnkfurtAmMainDE-DEMO-GenZRegelt-0161.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20261120-FarnkfurtAmMainDE-DEMO-GenZRegelt-0161.jpg 700w,
+                     images/reportage/1100/20261120-FarnkfurtAmMainDE-DEMO-GenZRegelt-0161.jpg 1100w,
+                     images/reportage/2000/20261120-FarnkfurtAmMainDE-DEMO-GenZRegelt-0161.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="“Gen Z regelt” demonstration, Frankfurt am Main, Germany, 20 November 2026"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20261031-BerlinDE-DEMO-GenZHadEnough-0494.jpg">
         <img src="images/reportage/20261031-BerlinDE-DEMO-GenZHadEnough-0494.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20261031-BerlinDE-DEMO-GenZHadEnough-0494.jpg 700w,
+                     images/reportage/1100/20261031-BerlinDE-DEMO-GenZHadEnough-0494.jpg 1100w,
+                     images/reportage/2000/20261031-BerlinDE-DEMO-GenZHadEnough-0494.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="“Gen Z Had Enough” demonstration, Berlin, Germany, 31 October 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260815-BerlinDE-Culture-RaveThePlanet2026-0252.jpg">
         <img src="images/reportage/20260815-BerlinDE-Culture-RaveThePlanet2026-0252.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260815-BerlinDE-Culture-RaveThePlanet2026-0252.jpg 700w,
+                     images/reportage/1100/20260815-BerlinDE-Culture-RaveThePlanet2026-0252.jpg 1100w,
+                     images/reportage/2000/20260815-BerlinDE-Culture-RaveThePlanet2026-0252.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Rave the Planet 2026, Berlin, Germany, 15 August 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260815-BerlinDE-Culture-RaveThePlanet2026-0235.jpg">
         <img src="images/reportage/20260815-BerlinDE-Culture-RaveThePlanet2026-0235.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260815-BerlinDE-Culture-RaveThePlanet2026-0235.jpg 700w,
+                     images/reportage/1100/20260815-BerlinDE-Culture-RaveThePlanet2026-0235.jpg 1100w,
+                     images/reportage/2000/20260815-BerlinDE-Culture-RaveThePlanet2026-0235.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Rave the Planet 2026, Berlin, Germany, 15 August 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260610-BeirutLB-Street_Photography-SeeRoad-0138.jpg">
         <img src="images/reportage/20260610-BeirutLB-Street_Photography-SeeRoad-0138.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260610-BeirutLB-Street_Photography-SeeRoad-0138.jpg 700w,
+                     images/reportage/1100/20260610-BeirutLB-Street_Photography-SeeRoad-0138.jpg 1100w,
+                     images/reportage/2000/20260610-BeirutLB-Street_Photography-SeeRoad-0138.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Street photography, Beirut, Lebanon, 10 June 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260610-BeirutLB-Street_Photography-SeeRoad-0079.jpg">
         <img src="images/reportage/20260610-BeirutLB-Street_Photography-SeeRoad-0079.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260610-BeirutLB-Street_Photography-SeeRoad-0079.jpg 700w,
+                     images/reportage/1100/20260610-BeirutLB-Street_Photography-SeeRoad-0079.jpg 1100w,
+                     images/reportage/2000/20260610-BeirutLB-Street_Photography-SeeRoad-0079.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Street photography, Beirut, Lebanon, 10 June 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260501-BerlinDE-Protest-RevolutionaryMay1st-0125.jpg">
         <img src="images/reportage/20260501-BerlinDE-Protest-RevolutionaryMay1st-0125.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260501-BerlinDE-Protest-RevolutionaryMay1st-0125.jpg 700w,
+                     images/reportage/1100/20260501-BerlinDE-Protest-RevolutionaryMay1st-0125.jpg 1100w,
+                     images/reportage/2000/20260501-BerlinDE-Protest-RevolutionaryMay1st-0125.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Revolutionary May Day protest, Berlin, Germany, 1 May 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0357.jpg">
         <img src="images/reportage/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0357.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0357.jpg 700w,
+                     images/reportage/1100/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0357.jpg 1100w,
+                     images/reportage/2000/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0357.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="“Our Alternative Is Called Revolution” protest, Berlin, Germany, 15 March 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0110.jpg">
         <img src="images/reportage/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0110.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0110.jpg 700w,
+                     images/reportage/1100/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0110.jpg 1100w,
+                     images/reportage/2000/20260315-BerlinDE-Protest-OurAlternativeIsCalledRevolution-0110.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="“Our Alternative Is Called Revolution” protest, Berlin, Germany, 15 March 2026"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20250628-BerlinDE-Demo_AgainstGazaGenocide-0126.jpg">
         <img src="images/reportage/20250628-BerlinDE-Demo_AgainstGazaGenocide-0126.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20250628-BerlinDE-Demo_AgainstGazaGenocide-0126.jpg 700w,
+                     images/reportage/1100/20250628-BerlinDE-Demo_AgainstGazaGenocide-0126.jpg 1100w,
+                     images/reportage/2000/20250628-BerlinDE-Demo_AgainstGazaGenocide-0126.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="“Against Gaza Genocide” demonstration, Berlin, Germany, 28 June 2025"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg">
         <img src="images/reportage/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg 700w,
+                     images/reportage/1100/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg 1100w,
+                     images/reportage/2000/20250228-BerlinDE-Rally_Commemoration2YearsTempiTrainCrash-0039.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Rally commemorating two years since the Tempi train crash, Berlin, Germany, 28 February 2025"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20250126-BerlinDE-Rally_Tempi_IDontHaveOxygen-0033.jpg">
         <img src="images/reportage/20250126-BerlinDE-Rally_Tempi_IDontHaveOxygen-0033.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20250126-BerlinDE-Rally_Tempi_IDontHaveOxygen-0033.jpg 700w,
+                     images/reportage/1100/20250126-BerlinDE-Rally_Tempi_IDontHaveOxygen-0033.jpg 1100w,
+                     images/reportage/2000/20250126-BerlinDE-Rally_Tempi_IDontHaveOxygen-0033.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Tempi rally “I Don’t Have Oxygen”, Berlin, Germany, 26 January 2025"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20250106-AthensGR-Religion_EpiphanyCelebration-0069.jpg">
         <img src="images/reportage/20250106-AthensGR-Religion_EpiphanyCelebration-0069.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20250106-AthensGR-Religion_EpiphanyCelebration-0069.jpg 700w,
+                     images/reportage/1100/20250106-AthensGR-Religion_EpiphanyCelebration-0069.jpg 1100w,
+                     images/reportage/2000/20250106-AthensGR-Religion_EpiphanyCelebration-0069.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Epiphany celebration, Athens, Greece, 6 January 2025"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20241208-LeipzigDE-Demo_SyriasFreedom-0246.jpg">
         <img src="images/reportage/20241208-LeipzigDE-Demo_SyriasFreedom-0246.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20241208-LeipzigDE-Demo_SyriasFreedom-0246.jpg 700w,
+                     images/reportage/1100/20241208-LeipzigDE-Demo_SyriasFreedom-0246.jpg 1100w,
+                     images/reportage/2000/20241208-LeipzigDE-Demo_SyriasFreedom-0246.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="“Syria’s Freedom” demonstration, Leipzig, Germany, 8 December 2024"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0269.jpg">
         <img src="images/reportage/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0269.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0269.jpg 700w,
+                     images/reportage/1100/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0269.jpg 1100w,
+                     images/reportage/2000/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0269.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Demonstration on the first anniversary of the war on Gaza, Athens, Greece, 7 October 2024"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0213.jpg">
         <img src="images/reportage/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0213.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0213.jpg 700w,
+                     images/reportage/1100/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0213.jpg 1100w,
+                     images/reportage/2000/20241007-AthensGR-Demo_WarOnGazaOneYearAnniversary-0213.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Demonstration on the first anniversary of the war on Gaza, Athens, Greece, 7 October 2024"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
       <a class="reportage-image" href="images/reportage/20240329-BerlinDE-Rally_BerlinCentralStationSitIn-0191.jpg">
         <img src="images/reportage/20240329-BerlinDE-Rally_BerlinCentralStationSitIn-0191.jpg"
-             alt=""
-             loading="lazy">
+             srcset="images/reportage/700/20240329-BerlinDE-Rally_BerlinCentralStationSitIn-0191.jpg 700w,
+                     images/reportage/1100/20240329-BerlinDE-Rally_BerlinCentralStationSitIn-0191.jpg 1100w,
+                     images/reportage/2000/20240329-BerlinDE-Rally_BerlinCentralStationSitIn-0191.jpg 2000w"
+             sizes="(max-width: 480px) calc((100vw - 2rem) * 1.15), (max-width: 700px) calc((50vw - 1.2rem) * 1.15), (max-width: 1100px) calc((46vw - 1.7rem) * 1.15), calc(min(85vw - 3rem, 1800px) / 3 * 1.15)"
+             width="2000" height="1333"
+             alt="Sit-in rally at Berlin Central Station, Berlin, Germany, 29 March 2024"
+             loading="lazy"
+             decoding="async">
         <span class="reportage-caption"></span>
       </a>
 
     </div>
   </main>
 
-  <script src="reportage.js"></script>
+  <script src="js/lightbox.js"></script>
 </body>
 </html>
